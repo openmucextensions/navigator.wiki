@@ -20,3 +20,12 @@ This property specifies, which data range should be transfered to the import eng
  
 ## deleteFileAfterUpload
 While performing a import engine upload, a command file will be created in the default temporary-file directory. The file has the prefix "AdvantageNavigator" and the suffix "upload". This property specifies, if the temporary file should be deleted after upload. True means, the file will be deleted (default). Setting the property to false can be useful for debugging, but also can lead to a hugh amount of disc space necessary over time.
+
+## importEngineUrl
+The import engine URL will be used when starting the data transfer. The default value is https://eadvantage.siemens.com/ieg/2_0/import.html (see [import engine documentation](https://eadvantage.siemens.com/ieg/docs/ieg2.jsp)).
+
+## firstUploadDate and uploadInterval
+This properties are used to specify, when the upload should be started. The upload task will be performed periodically with the interval specified in uploadInterval (default is every 24 hours). To define the first execution time after a startup of the system, the property firstUploadDate is used. If the value is in the past, the uploadInterval will be added as many times necessary to get a timestamp in the future. This is useful to specify e.g. that the upload should be performed once a day at midnight. To do so, set the firstUploadDate property to a arbitrary date in the past with the timestamp 00:00:00.
+
+## reportErrorChannelId
+If any error occures during the upload, a OpenMUC binary channel can be used to indicate this error. This property specifies the channel id for reporting (by default, the value is empty). Application example: if the device running the appication has an error LED that can be set using an OpenMUC channel, this property can be used to connect the error state of the application with the output channel. The channel will be set to true if any error occurs during the upload. Each time the upload has been finished successfully, the channel will be set to false.
